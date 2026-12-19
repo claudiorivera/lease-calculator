@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { LoadingButton } from "@/components/loading-button";
 import {
@@ -14,12 +15,15 @@ import {
 	AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import type { LeaseByIdOutput } from "@/server/api/routers/lease";
-import { api } from "@/trpc/react";
+import { useTRPC } from "@/trpc/react";
 
 export function DeleteLease({ leaseId }: { leaseId: LeaseByIdOutput["id"] }) {
+	const api = useTRPC();
 	const router = useRouter();
-	const utils = api.useUtils();
-	const { mutate: deleteLease, isPending } = api.lease.deleteById.useMutation();
+	const queryClient = useQueryClient();
+	const { mutate: deleteLease, isPending } = useMutation(
+		api.lease.deleteById.mutationOptions(),
+	);
 
 	return (
 		<section className="flex w-full justify-evenly">
@@ -43,7 +47,7 @@ export function DeleteLease({ leaseId }: { leaseId: LeaseByIdOutput["id"] }) {
 							onClick={() =>
 								deleteLease(leaseId, {
 									onSuccess: () => {
-										void utils.lease.invalidate();
+										void queryClient.invalidateQueries(api.lease.pathFilter());
 										router.push("/");
 									},
 								})

@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { LoadingButton } from "@/components/loading-button";
@@ -11,26 +12,28 @@ import {
 	updateOdometerReadingSchema,
 } from "@/schemas/odometer-reading";
 import type { OdometerReadingByIdOutput } from "@/server/api/routers/odometer-reading";
-import { api } from "@/trpc/react";
+import { useTRPC } from "@/trpc/react";
 
 export function UpdateOdometerReadingForm({
 	odometerReading,
 }: {
 	odometerReading: OdometerReadingByIdOutput;
 }) {
+	const api = useTRPC();
 	const router = useRouter();
 
-	const utils = api.useUtils();
+	const queryClient = useQueryClient();
 
-	const { mutate: updateOdometerReading, isPending } =
-		api.odometerReading.update.useMutation({
+	const { mutate: updateOdometerReading, isPending } = useMutation(
+		api.odometerReading.update.mutationOptions({
 			onSuccess: async () => {
-				await utils.odometerReading.byLeaseId.invalidate(
-					odometerReading.leaseId,
+				await queryClient.invalidateQueries(
+					api.odometerReading.byLeaseId.queryFilter(odometerReading.leaseId),
 				);
 				router.push(`/leases/${odometerReading.leaseId}/odometer-readings`);
 			},
-		});
+		}),
+	);
 
 	const {
 		register,

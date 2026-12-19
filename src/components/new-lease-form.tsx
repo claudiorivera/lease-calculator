@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { LoadingButton } from "@/components/loading-button";
@@ -8,14 +9,18 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { type CreateLeaseInput, createLeaseSchema } from "@/schemas/lease";
-import { api } from "@/trpc/react";
+import { useTRPC } from "@/trpc/react";
 
 export function NewLeaseForm({ onFinished }: { onFinished: () => void }) {
+	const api = useTRPC();
 	const router = useRouter();
-	const utils = api.useUtils();
-	const { mutate: createNewLease, isPending } = api.lease.create.useMutation({
-		onSuccess: () => utils.lease.mine.invalidate(),
-	});
+	const queryClient = useQueryClient();
+	const { mutate: createNewLease, isPending } = useMutation(
+		api.lease.create.mutationOptions({
+			onSuccess: () =>
+				queryClient.invalidateQueries(api.lease.mine.pathFilter()),
+		}),
+	);
 	const {
 		register,
 		handleSubmit,
