@@ -1,27 +1,30 @@
 "use client";
 
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { LoadingButton } from "@/components/loading-button";
 import type { OdometerReadingByIdOutput } from "@/server/api/routers/odometer-reading";
-import { api } from "@/trpc/react";
+import { useTRPC } from "@/trpc/react";
 
 export function DeleteOdometerReadingButton({
 	odometerReading,
 }: {
 	odometerReading: OdometerReadingByIdOutput;
 }) {
+	const api = useTRPC();
 	const router = useRouter();
-	const utils = api.useUtils();
+	const queryClient = useQueryClient();
 
-	const { mutate: deleteOdometerReading, isPending } =
-		api.odometerReading.delete.useMutation({
+	const { mutate: deleteOdometerReading, isPending } = useMutation(
+		api.odometerReading.delete.mutationOptions({
 			onSuccess: async () => {
-				await utils.odometerReading.byLeaseId.invalidate(
-					odometerReading.leaseId,
+				await queryClient.invalidateQueries(
+					api.odometerReading.byLeaseId.queryFilter(odometerReading.leaseId),
 				);
 				router.push(`/leases/${odometerReading.leaseId}/odometer-readings`);
 			},
-		});
+		}),
+	);
 
 	return (
 		<LoadingButton

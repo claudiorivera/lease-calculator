@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import {
 	CheckIcon,
 	ChevronsUpDownIcon,
@@ -31,14 +32,15 @@ import {
 } from "@/components/ui/popover";
 import { signOut } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
-import { api } from "@/trpc/react";
+import { useTRPC } from "@/trpc/react";
 
 export function LeaseSwitcher() {
+	const api = useTRPC();
 	const router = useRouter();
 	const params = useParams<{ leaseId?: string }>();
 	const [open, setOpen] = useState(false);
 	const [showNewLeaseDialog, setShowNewLeaseDialog] = useState(false);
-	const { data: leases = [] } = api.lease.mine.useQuery();
+	const { data: leases = [] } = useQuery(api.lease.mine.queryOptions());
 
 	const activeLease = leases.find((lease) => lease.id === params.leaseId);
 

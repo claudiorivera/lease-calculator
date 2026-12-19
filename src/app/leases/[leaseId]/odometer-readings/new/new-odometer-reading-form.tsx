@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { LoadingButton } from "@/components/loading-button";
@@ -11,7 +12,7 @@ import {
 	createOdometerReadingSchema,
 } from "@/schemas/odometer-reading";
 import type { LeaseByIdOutput } from "@/server/api/routers/lease";
-import { api } from "@/trpc/react";
+import { useTRPC } from "@/trpc/react";
 
 export function NewOdometerReadingForm({
 	leaseId,
@@ -20,10 +21,12 @@ export function NewOdometerReadingForm({
 	leaseId: LeaseByIdOutput["id"];
 	latestOdometerReading: number;
 }) {
+	const api = useTRPC();
 	const router = useRouter();
 
-	const { mutate: createNewOdometerReading, isPending } =
-		api.odometerReading.create.useMutation();
+	const { mutate: createNewOdometerReading, isPending } = useMutation(
+		api.odometerReading.create.mutationOptions(),
+	);
 
 	const {
 		register,
