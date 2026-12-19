@@ -236,6 +236,9 @@ importers:
       '@trpc/server':
         specifier: 11.37.1
         version: 11.37.1(@types/ws@8.18.2)(next@16.5.3(@types/node@26.6.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2)
+      '@trpc/tanstack-react-query':
+        specifier: ^11.37.1
+        version: 11.37.1(@tanstack/react-query@5.108.8(@types/react@19.3.4)(react@19.3.1))(@trpc/client@11.37.1(@trpc/server@11.37.1(@types/ws@8.18.2)(next@16.5.3(@types/node@26.6.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.37.1(@types/ws@8.18.2)(next@16.5.3(@types/node@26.6.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       better-auth:
         specifier: 1.7.30
         version: 1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(kysely@0.29.9)(pg@8.23.1))(next@16.5.3(@types/node@26.6.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@types/node@26.6.5)(happy-dom@21.0.4)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)))
@@ -2059,6 +2062,15 @@ packages:
         optional: true
       next:
         optional: true
+
+  '@trpc/tanstack-react-query@11.37.1':
+    resolution: {integrity: sha512-1MyuAwRoIwXQCWZS9f5Dt9sn0yPaH7VEeOMT8OAes10q6KncUoS5qD97x/aSPw81rljk9CGEuWNhduh62GXhhQ==}
+    peerDependencies:
+      '@tanstack/react-query': ^5.106.0
+      '@trpc/client': 11.37.1
+      '@trpc/server': 11.37.1
+      react: '>=18.2.0'
+      typescript: '>=5.7.2'
 
   '@types/aria-query@5.0.4':
     resolution: {integrity: sha512-rfT93uj5s0PRL7EzccGMs3brplhcrghnDoV26NqKhCAS1hVo+WdNsPvE/yb6ilfr5hi2MEk6d5EWJTKdxg8jVw==}
@@ -4474,6 +4486,14 @@ snapshots:
     optionalDependencies:
       '@types/ws': 8.18.2
       next: 16.5.3(@types/node@26.6.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+
+  '@trpc/tanstack-react-query@11.37.1(@tanstack/react-query@5.108.8(@types/react@19.3.4)(react@19.3.1))(@trpc/client@11.37.1(@trpc/server@11.37.1(@types/ws@8.18.2)(next@16.5.3(@types/node@26.6.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.37.1(@types/ws@8.18.2)(next@16.5.3(@types/node@26.6.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)':
+    dependencies:
+      '@tanstack/react-query': 5.108.8(@types/react@19.3.4)(react@19.3.1)
+      '@trpc/client': 11.37.1(@trpc/server@11.37.1(@types/ws@8.18.2)(next@16.5.3(@types/node@26.6.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2))(typescript@7.1.2)
+      '@trpc/server': 11.37.1(@types/ws@8.18.2)(next@16.5.3(@types/node@26.6.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2)
+      react: 19.3.1
+      typescript: 7.1.2
 
   '@types/aria-query@5.0.4': {}
 
