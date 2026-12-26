@@ -18,7 +18,7 @@
 		"test:watch": "vitest --watch"
 	},
 	"dependencies": {
-		"@better-auth/drizzle-adapter": "1.7.31",
+		"@better-auth/drizzle-adapter": "1.7.32",
 		"@dotenvx/dotenvx": "2.38.2",
 		"@hookform/resolvers": "7.0.24",
 		"@paralleldrive/cuid2": "3.3.0",
@@ -36,7 +36,7 @@
 		"@trpc/react-query": "11.36.15",
 		"@trpc/server": "11.37.1",
 		"@trpc/tanstack-react-query": "^11.37.1",
-		"better-auth": "1.7.31",
+		"better-auth": "1.7.32",
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",
 		"cmdk": "1.1.1",
